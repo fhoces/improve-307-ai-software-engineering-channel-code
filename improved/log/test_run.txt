@@ -1,0 +1,28 @@
+PASS	T0 the chain runs	
+PASS	T1.1 firms after row 1 (Initial CRSP dataset (active GVKEY links))	ours 5000 vs fates 5000
+PASS	T1.2 firms after row 2 (Drop SIC 6000-6999)	ours 4497 vs fates 4497
+PASS	T1.3 firms after row 3 (Revelio match in 2021)	ours 3567 vs fates 3567
+PASS	T1.4 firms after row 4 (Average sales/assets filter)	ours 3270 vs fates 3270
+PASS	T1.5 firms after row 5 (Balanced panel)	ours 2776 vs fates 2776
+PASS	T1.6 firms after row 6 (Drop firms in THNQ/AIQ)	ours 2646 vs fates 2646
+PASS	T1.7 firms after row 7 (Drop semiconductor-related firms)	ours 2529 vs fates 2529
+PASS	T1.8 firms after row 8 (Drop NAICS 51/54)	ours 1987 vs fates 1987
+PASS	T1.9 firms after row 9 (Revelio size trim)	ours 1887 vs fates 1887
+PASS	T2 payroll shares gamma_j (max abs difference)	0.00e+00
+PASS	T2b Revelio-weighted employment (max abs difference)	0.00e+00
+PASS	T3a gamma (sales-weighted)	ours 0.113687 vs truth 0.113687
+PASS	T3b variance of gamma (sales-weighted)	ours 0.023338 vs truth 0.023338
+PASS	T4 first-stage AI betas vs generator (mean abs diff < 0.15, corr > 0.9)	mad 0.105, corr 0.962
+PASS	T5 delta vs generator slope (within 3 SE)	ours 0.9008 (SE 0.0797) vs 0.9
+PASS	T6 delta and SE, independent statsmodels fit	statsmodels 0.900829 (0.079725, N 1866) vs ours 0.900829 (0.079725, N 1866)
+PASS	T7a cumulative residualized AI return, independent computation	independent 0.800452 vs ours 0.800452
+PASS	T7b cumulative residualized AI return vs generator (within 0.06)	ours 0.8005 vs generator 0.7669
+PASS	T7c weeks in the window	ours 165 vs 165
+PASS	T8 missing input stops with a message	STOP: input file missing: crsp_weekly.csv (or .csv.gz) in the inputs folder
+MATCH	T9 Sigma from printed inputs (match rule)	ours 1.7044 vs printed 1.7
+MATCH	T9 delta_S from printed inputs (match rule)	ours 0.8730 vs printed 0.87
+MATCH	T9 kappa from printed inputs (match rule)	ours 1.4203 vs printed 1.42
+MISS	T9 gain, percent from printed inputs (match rule)	ours 32.5254 vs printed 32.6
+INFO	T9 diagnostic: alpha from 1.25 x 0.297 = 0.37125 gives kappa 1.4229 and gain 32.58 percent
+PASS	T10 semiconductor step: firms at row 7 and prompt read, no model called	attachment rows 2646 vs firms after row 6 2646; prompt 1895 characters
+ALL PASS

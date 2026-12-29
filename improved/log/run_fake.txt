@@ -1,0 +1,13 @@
+                                   filter  firms  firms_with_2021_sales
+Initial CRSP dataset (active GVKEY links)   5000                   4663
+                       Drop SIC 6000-6999   4497                   4160
+                    Revelio match in 2021   3567                   3230
+              Average sales/assets filter   3270                   3230
+                           Balanced panel   2776                   2736
+                   Drop firms in THNQ/AIQ   2646                   2606
+         Drop semiconductor-related firms   2529                   2489
+                         Drop NAICS 51/54   1987                   1947
+                        Revelio size trim   1887                   1847
+delta = 0.9008 (robust SE 0.0797), N = 1866
+gamma = 0.1137, var = 0.02334, Sigma = 1.806, delta_S = 0.824, kappa = 1.093
+cumulative residualized AI return = 0.8005 over 165 weeks; gain (equation 15) = 87.50 percent

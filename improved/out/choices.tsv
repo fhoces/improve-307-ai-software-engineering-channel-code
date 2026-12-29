@@ -1,0 +1,39 @@
+switch	value	place_in_paper
+panel_start	2022-01-01	Section 3.1 page 17
+panel_end	2025-12-31	Section 3.1 page 17
+link_types	['LU', 'LC']	Table A.2 row 1
+link_prims	['P', 'C']	Table A.2 row 1
+link_active	panel	Table A.2 row 1
+sic_drop_low	6000	Table A.2 row 2
+sic_drop_high	6999	Table A.2 row 2
+revelio_year	2021	Section 3.1 page 17
+revelio_window	overlap	Section 3.1 page 17 (not stated how)
+swe_label	Software Engineer	Section 3.1, footnote 11
+avg_first_year	2017	Table A.2 row 4
+avg_last_year	2021	Table A.2 row 4
+comp_screen	True	not stated (usual Compustat screen)
+week_key	isoweek	not stated (French weeks end Friday)
+etf_match	ticker	Table A.2 row 6 (key not stated)
+semis_missing	error	Table A.2 row 7, Appendix C.5
+naics2_drop	['51', '54']	Table A.2 row 8
+size_trim_pct	5.0	Table A.2 row 9
+pctile_method	linear	not stated
+share_trim_pct	99.0	Section 3.2 page 18, Table 1 notes
+quintile_sample	main	Section 3.2 (sample not stated)
+drop_singletons	True	Table 1 notes
+industry_digits	3	Table 1 column 4
+se_type	HC1	Section 3.2 page 18
+resid_keep_intercept	True	footnote 19
+window_start	2022-11-01	equation (15), 'November 2022'
+window_end	2025-12-31	equation (15)
+gamma_sample	row3	Section 3.4 pages 24-25 (filters not all stated)
+gamma_sales_year	2021	Section 3.4
+sigma	1.6	Section 3.4
+epsilon	5.0	Section 3.4
+alpha_source	printed	Section 3.4 (0.372 printed; 1.25 x 0.297 = 0.37125)
+alpha_printed	0.372	Section 3.4
+labor_to_gross_output	0.297	Section 3.4 (KLEMS, year not stated)
+link_tiebreak (fixed)	one link per gvkey: primary P before C, then the latest link start	Table A.2 row 1 (not stated)
+row1_needs_crsp (fixed)	a linked firm counts in row 1 only if its permno has weekly CRSP records	Table A.2 row 1, 'Initial CRSP dataset' (not stated)
+mcap_end_2021 (fixed)	abs(prc) x shrout, positive, in a CRSP week dated 25 to 31 December 2021	Table A.2 row 5, 'market capitalization data for the end of 2021' (date not stated)
+funda_duplicates (fixed)	after the screen, the first row of each gvkey and fyear is kept	not stated

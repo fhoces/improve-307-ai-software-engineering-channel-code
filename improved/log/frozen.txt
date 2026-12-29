@@ -1,0 +1,120 @@
+FROZEN NOTE, study 307, "The Macroeconomic Effect of AI: Sizing the Software Engineering Channel"
+(Blumenfeld, Hazell, Lian and Schaab, NBER Working Paper 35793, September 2026). Written before any code ran.
+Clock (from `date`): Tue Dec 29 05:59:00 PST 2026
+
+1. ROUTE
+Route 1 search (6 requests, 29 Dec 2026): gh search repos "Software Engineering Channel" (0), gh search repos "macroeconomic
+effect of AI software engineering" (0), tools/datacite_search.py 307 (0 candidates), Zenodo API "Software Engineering Channel" (0),
+jhazell.co.uk home page (news: new draft posted September 2026; replication package listed only for another paper),
+lianchen.github.io/website (paper, supplement, additional materials; no code). Harvard Dataverse is down until about 4 January;
+openICPSR refuses scripts. No package of the authors. Route 2 is closed: payrolls (Revelio Labs), returns (CRSP) and accounts
+(Compustat) are sold by vendors. Route 3: code of ours, written from the paper, tested on made-up files. Expected level: 4,
+mark "our code, never run on the authors' data".
+
+2. MAIN NUMBER AND ITS PLACE
+32.6 percent: cumulative AI news on software engineering productivity, November 2022 to December 2025, equation (15),
+Section 3.4 (paper page 25 to 26): kappa x 0.229. kappa = delta / delta_S (equation 10); delta = 1.24, Table 1 column 4
+(second stage, equation 14; first stage equation 13). Our code cannot run on the authors' data, so the main number is never
+computed here from data. The only printed-value check: equations (10) and (15) evaluated on the printed inputs
+(delta 1.24, sigma 1.6, epsilon 5, alpha 0.372, gamma 0.111, sigma2_gamma 0.0116, cumulative return 0.229) must give
+Sigma about 1.70, delta_S about 0.87, kappa about 1.42 and 32.6 percent. These printed targets live in test/ only.
+Match rule (for that arithmetic check, in full): within 4 percent in levels and the same direction; AND, when the number has
+one or two digits or the band would also pass a wrong variant or "no effect", it must round to the printed digits. Both
+conditions hold together.
+
+3. GDP RUNNER-UP (decision before computing anything)
+Section 4.1, page 30: "0.1110 x 32.6% ~ 3.61%". The 3.61 percent is the printed gamma (0.111) times the printed 32.6 percent:
+a one-line product of printed results (equation 16 is gamma x kappa x cumulative return). It is not built as a runner-up
+(precedent row 4). The nonlinear solution (0.0384 log points, page 30) is a side number, not the scored one; not built.
+Our pipeline prints gamma x gain on made-up data only as a by-product of the same chain. Level: no change from it.
+
+4. INPUTS (all private, so made-up files of the same look, from a seeded generator code/make_fake.py)
+- CRSP/Compustat merged link table (CCM): gvkey, lpermno, linktype, linkprim, linkdt, linkenddt.
+- Compustat company file: gvkey, conm, tic, sic, naics, busdesc. Compustat annual fundamentals: gvkey, fyear, datadate,
+  indfmt, datafmt, popsrc, consol, at, sale (2017 to 2021).
+- CRSP weekly holding-period returns of stocks: permno, date (last trading day of the week), ret, prc, shrout, from the last
+  week of 2021 to the end of 2025.
+- AI index return (THNQ, from CRSP in the paper): date, ret.
+- Fama-French three factors, weekly, Kenneth French's library format (percent; header lines; columns Mkt-RF, SMB, HML, RF).
+  In a real run this is the public file F-F_Research_Data_Factors_weekly; units percent per week; no base year; release: the
+  copy current when the paper was written (the library revises; the paper does not name a release date).
+- Revelio Labs individual positions: user_id, position_id, rcid, startdate, enddate, job_category, onet_code, salary, weight;
+  Revelio company map: rcid, gvkey, company.
+- ETF holdings as of March 2026 (THNQ and AIQ): fund, ticker, name, weight.
+- Semiconductor classification (output of the language-model step, Appendix C.5): one row per firm given to the model,
+  columns gvkey, tic, conm, naics, semiconductor_related, semiconductor_category, semiconductor_reason. Taken as an input
+  file (precedent 53). The language-model step is written with the model behind one argument and calls none; the prompt is
+  read at run time from the paper's text file, not typed into our code.
+- Calibration: sigma 1.6 (Section 3.4, Aum and Shin 2024), epsilon 5 (Broda and Weinstein 2006), alpha 0.372 (Section 3.4;
+  1.25 x 0.297, KLEMS labor compensation over gross output; the year of KLEMS is not stated). KLEMS is not fetched: the paper
+  does not name the year, bls.gov refuses scripts, and the paper uses alpha = 0.372 in every later formula (page 50). The
+  ratio 0.297 enters only as a switch (alpha_source = "from_ratio" gives 1.25 x 0.297 = 0.37125).
+
+5. CHOICES THE PAPER LEAVES OPEN (default first, with place in the paper; each is a named switch in code/settings.py)
+C1 link_active: a CCM link with linktype LU or LC and linkprim P or C that is active on any day of 2022-2025 (blank end =
+   still active). Alt: active on 2021-12-31. Table A.2 row 1 "active GVKEY links".
+C2 sic_source: Compustat header sic (company file). Alt: none other in our files. Section 3.1 row 2.
+C3 revelio_window: a position counts in 2021 if it overlaps any day of 2021 (start <= 2021-12-31 and end blank or
+   >= 2021-01-01), counted once with its Revelio weight and salary. Alts: "prorated" (salary x share of 2021 covered),
+   "dec31" (active on 2021-12-31). Section 3.1, page 17: "share of total compensation ... in 2021".
+C4 swe_label: job_category == "Software Engineer". Section 3.1 and footnote 11.
+C5 payroll share gamma_j = sum(weight x salary, SWE positions) / sum(weight x salary, all positions), positions of 2021.
+   A firm with 2021 positions and no SWE gets 0 (footnote 14: 185 such firms). Firms with no 2021 positions fail row 3.
+C6 averages of at and sale over fyear 2017-2021, ignoring missing years; keep if both strictly positive (row 4). Compustat
+   rows with indfmt INDL, datafmt STD, popsrc D, consol C (the usual screen; switch comp_screen).
+C7 balanced panel (row 5): non-missing ret in every week of 2022-2025 (weeks are matched on ISO year-week, so a Thursday
+   holiday close still matches French's week) and non-missing abs(prc) x shrout in the last week of 2021.
+C8 etf_match: holdings matched to firms by ticker (Compustat tic). Row 6.
+C9 semis: drop firms with semiconductor_related == 1 (row 7). A firm reaching row 7 that is absent from the file: stop
+   with an error (switch semis_missing = "error"; alt "keep").
+C10 naics: drop first two digits of Compustat naics in {51, 54} (row 8).
+C11 size trim (row 9): total Revelio employment = sum of weights of 2021 positions (C3); drop firms strictly below the 5th
+   percentile (numpy linear interpolation). Alt pctile_method "lower".
+C12 payroll-share trim: drop gamma_j strictly above the 99th percentile of gamma in the row-9 sample (numpy linear).
+C13 size quintiles: quintiles of average 2017-2021 assets and of average sales, computed on the row-9 sample before the
+   trim (pandas qcut). Alt quintile_sample = "regression".
+C14 singletons: drop observations in singleton groups of any fixed effect (NAICS3, asset quintile, sales quintile),
+   repeated until none (as reghdfe). Table 1 notes.
+C15 first stage (equation 13): per firm OLS with intercept of weekly (ret - RF) on (AI ret - RF), Mkt-RF, SMB, HML, all
+   weeks of 2022-2025. French factors divided by 100.
+C16 second stage (equation 14) column 4: unweighted OLS of beta_AI on gamma, asset-quintile and sales-quintile indicators
+   and NAICS3 indicators; heteroskedasticity-robust SE, HC1 with the degrees of freedom of all indicators.
+C17 residualized AI return (footnote 19): regress weekly (AI ret - RF) on the three factors with intercept over the same
+   weeks as the first stage (2022-2025); residual keeps the intercept: tilde R = a_hat + e_hat.
+C18 window of equation (15): sum (not compound) of tilde R over weeks whose closing date falls from 2022-11-01 to
+   2025-12-31. Alt window_start "chatgpt" (week containing 2022-11-30).
+C19 gamma and sigma2_gamma (Section 3.4): sales-weighted mean and variance of gamma_j (weights = 2021 Compustat sale over its
+   total; variance sum w (gamma_j - mean)^2) over firms after rows 1-3 (CCM link, non-financial, Revelio match in 2021) with
+   positive fyear-2021 sale; no ETF, semiconductor, NAICS 51/54, size or 99th-percentile drop. Alt gamma_sample "row4".
+C20 alpha_source: "printed" (0.372). Alt "from_ratio".
+
+6. TESTS THAT MUST FAIL (planted errors, each applied to a copy of the code by test/plant_errors.py)
+P1 wrong filter: financial firms kept (SIC 6000-6999 not dropped) -> count test fails.
+P2 wrong weight: Revelio weights ignored in the payroll share -> gamma test fails.
+P3 wrong merge key: Revelio positions merged on rcid as if it were gvkey -> Revelio match and gamma tests fail.
+P4 wrong aggregation: gamma (economy) as a simple mean instead of sales-weighted -> gamma-bar test fails.
+P5 intercept dropped from the residualized AI return -> cumulative return test fails.
+P6 wrong merge key in returns: returns joined by row order instead of permno -> delta recovery test fails.
+P7 window not applied in Revelio (all positions, any year) -> gamma test fails.
+The generator's truth (its own delta, gamma_j, fates of firms) lives in the made-up folder; no printed target is in it.
+
+7. WHAT I HAD SEEN BEFORE THIS NOTE
+The printed numbers: 32.6 percent, 22.9 percent, 1.24 (and the other columns of Table 1: 1.70, 1.81, 1.91, 1.28; N 1,855
+and 1,850), Sigma 1.70, delta_S 0.87, kappa 1.42, gamma 0.111, sigma2_gamma 0.0116, alpha 0.372, 3.61 percent, the counts of
+Table A.2 (5,070 to 1,874), the 99th percentile 31.6 percent. Nothing has been computed.
+
+8. NOT DONE
+The cumulative residualized THNQ return (22.9 percent) could in principle be computed from a public price series of THNQ and
+the public French factors; the paper takes THNQ from CRSP and a public price series would be a stand-in. Not done in this
+lean route-3 build; it would not change the level.
+
+ADDED AFTER THE FIRST RUNS (clock from `date`: Tue Dec 29 06:11:56 PST 2026). No choice of section 5 changed.
+- The printed-value check of section 2 gave Sigma 1.7044, delta_S 0.8730, kappa 1.4203 (all match) and 32.53 percent
+  against 32.6 (inside the 4 percent band, rounds to 32.5: a MISS under the rule). It stays a miss. It is reported in
+  out/checks.txt as MATCH or MISS and no longer decides the exit code of the code tests, so that planted errors are
+  judged against a clean baseline. Diagnostic only, after the result: alpha_source "from_ratio" (1.25 x 0.297) gives 32.58.
+- Planted errors P1, P3 and P7 first stop at the semiconductor-file guard; test/plant_errors.py runs them a second time
+  with semis_missing = "keep", so that a check on numbers must catch them (P1 and P7: counts and shares; P3: no firm left).
+- Two generator bugs found by the first test runs on made-up files and fixed: positions meant for 2021 could start in 2022 (one firm's fate
+  was wrong), and a loop over a Python set made the made-up returns differ between runs. Code stops added for an empty
+  sample and too few firms for the second stage.

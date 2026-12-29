@@ -1,0 +1,14 @@
+CAUGHT	P1 wrong filter: financial firms kept (SIC 6000-6999 not dropped)	failed: T0 the chain runs [STOP: 498 firms reach the semiconductor step and are not in the classification file]
+CAUGHT	P1 wrong filter: financial firms kept (SIC 6000-6999 not dropped), guard off	failed: T1.2 firms after row 2; T1.3 firms after row 3; T1.4 firms after row 4; T1.5 firms after row 5; T1.6 firms after row 6; T1.7 firms after row 7; T1.8 firms after row 8; T1.9 firms after row 9; T3a gamma; T3b variance of gamma
+CAUGHT	P2 wrong weight: Revelio weights ignored in the payroll share	failed: T2 payroll shares gamma_j; T3a gamma; T3b variance of gamma; T5 delta vs generator slope
+CAUGHT	P3 wrong merge key: Revelio positions merged on rcid as if it were gvkey	failed: T0 the chain runs [STOP: 3 firms reach the semiconductor step and are not in the classification file]
+CAUGHT	P3 wrong merge key: Revelio positions merged on rcid as if it were gvkey, guard off	failed: T0 the chain runs [STOP: 0 firms left for the second stage, too few for its 2 regressors]
+CAUGHT	P4 wrong aggregation: economy-wide gamma as a simple mean	failed: T3a gamma; T3b variance of gamma
+CAUGHT	P5 intercept dropped from the residualized AI return	failed: T7a cumulative residualized AI return, independent computation; T7b cumulative residualized AI return vs generator
+CAUGHT	P6 wrong merge key in returns: betas matched to firms in reverse order	failed: T4 first-stage AI betas vs generator; T5 delta vs generator slope
+CAUGHT	P7 Revelio window not applied (positions of any year)	failed: T0 the chain runs [STOP: 451 firms reach the semiconductor step and are not in the classification file]
+CAUGHT	P7 Revelio window not applied (positions of any year), guard off	failed: T1.3 firms after row 3; T1.4 firms after row 4; T1.5 firms after row 5; T1.6 firms after row 6; T1.7 firms after row 7; T1.8 firms after row 8; T1.9 firms after row 9; T2 payroll shares gamma_j; T2b Revelio-weighted employment; T3a gamma; T3b variance of gamma
+CAUGHT	P8 wrong filter: Revelio size trim left out	failed: T1.9 firms after row 9
+CAUGHT	P9 wrong window: equation (15) summed from the panel start, not November 2022	failed: T7a cumulative residualized AI return, independent computation; T7c weeks in the window
+CAUGHT	P10 wrong weight: second stage weighted by 2021 sales	failed: T6 delta and SE, independent statsmodels fit
+CAUGHT	P11 wrong measure: size trim on an unweighted head count, not Revelio-weighted employment	failed: T2b Revelio-weighted employment

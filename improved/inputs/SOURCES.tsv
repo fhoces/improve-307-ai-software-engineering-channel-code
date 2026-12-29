@@ -1,0 +1,18 @@
+file	public_address	date	sha256	note
+inputs/fake/ccm_link.csv	none (made-up)	2026-12-29	b71124675681c5dbf1de2221acb431e0a774db6221b6c308361d1a4223bf58cd	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/comp_company.csv	none (made-up)	2026-12-29	5e8f4da1c8919f686def3d95d73f3a25cf605ec61afa11838cb4fe12e5eec621	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/comp_funda.csv	none (made-up)	2026-12-29	7f870446b0bbf4d925e84677f15c57feb4bc965dec2bce7de7590e8b1555e2e6	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/etf_holdings_2026-03.csv	none (made-up)	2026-12-29	d031086977b680cd3f682b120d14c8bc0175903d08fd67843a4119c1132d8e9b	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/F-F_Research_Data_Factors_weekly.csv	none (made-up)	2026-12-29	091b1a85132bd2d258cbbe3669087a7377592565d52c5b67cf462dc319272257	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/revelio_company_map.csv	none (made-up)	2026-12-29	d336eec4407bc836a258646e799984f80ac8c6eab651069e83b63b3a8ec30652	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/semiconductor_classification.csv	none (made-up)	2026-12-29	5af9b62260ead31c0216986749c3bd1c8ead853d2a92ec61a4b30c02f8db22f6	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/thnq_weekly.csv	none (made-up)	2026-12-29	3c7bbcb2ced965e762fca85bcde5a93379b735c6cc763588e5fe64c289480de8	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/crsp_weekly.csv.gz	none (made-up)	2026-12-29	0bbddff4aea9aae040eeae84109d5caa40aeaac3b7593d041ba808f8d1e98009	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+inputs/fake/revelio_positions.csv.gz	none (made-up)	2026-12-29	4bb53004cf976a4a46e3df5e71ce9a5475b34a29ba2c09e1ccceeaff9518726f	made-up file, rebuilt by code/make_fake.py seed 307; not real data
+paper text (Appendix C.5 prompt, read at run time by code/semis_classify.py)	https://www.nber.org/papers/w35793	2026-11-17	6e556bb45659e47b1d399393ffb4c66980b9bde0a69765a8aa08ab817e84a9ab	the census project's saved text of the NBER working paper; passed by argument, not copied here
+Revelio Labs positions 2021	vendor (Revelio Labs), licence	-	-	not obtained
+CRSP weekly stock and ETF returns	vendor (CRSP, through WRDS), licence	-	-	not obtained
+Compustat annual fundamentals and CCM links	vendor (S&P Compustat, through WRDS), licence	-	-	not obtained
+Fama-French weekly factors	https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html	-	-	public; not fetched (the chain cannot run without the private files)
+THNQ and AIQ holdings, March 2026	the funds' public holdings pages	-	-	not fetched; the paper does not post its copy
+semiconductor classification	the authors' language-model output; 25 of 64 firms named in Table E.3	-	-	not published
