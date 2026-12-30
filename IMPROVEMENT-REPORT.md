@@ -65,3 +65,7 @@ Python 3.11 with numpy and pandas (statsmodels for one test). Commands, from the
 
 ## 9. Files
 No original files: the authors published none. Improved: `code/` (settings, pipeline, one-command runner, the language-model step, the generator of made-up files), `test/` (tests and planted errors), `out/` (counts, results, choices, checks and planted-error results, all from made-up files), `inputs/SOURCES.tsv` (each input and where it comes from).
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 3 of 6, does not change.
