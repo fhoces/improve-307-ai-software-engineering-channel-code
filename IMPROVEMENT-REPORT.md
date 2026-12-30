@@ -5,14 +5,14 @@
 | Study | The Macroeconomic Effect of AI: Sizing the Software Engineering Channel |
 | Authors | Alex Blumenfeld, Jonathon Hazell, Chen Lian and Andreas Schaab, 2026 |
 | Version used | NBER Working Paper 35793, September 2026, with its appendices (https://www.nber.org/papers/w35793) |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code of ours written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code of ours written from the paper, tested on made-up files; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.88 dollars at API list prices: 4.19 for the searches, the code and its checks and 2.69 for the second check and this repository |
 
 ## 1. Summary
-The authors published no code, and the data behind the main result (payrolls from Revelio Labs, stock returns from CRSP, company accounts from Compustat) are sold by vendors. This repository adds code, written from the paper, that runs the whole chain from those firm records to the main number: the nine sample filters, the payroll share of software engineers, the firm-level AI beta, the cross-section regression of Table 1 column 4, and the formulas that turn the slope into the 32.6 percent. The code was tested on made-up files that look like the real ones and has never been run on the authors' data, so the score rises to 4 and not higher.
+The authors published no code, and the data behind the main result (payrolls from Revelio Labs, stock returns from CRSP, company accounts from Compustat) are sold by vendors. This repository adds code, written from the paper, that runs the whole chain from those firm records to the main number: the nine sample filters, the payroll share of software engineers, the firm-level AI beta, the cross-section regression of Table 1 column 4, and the formulas that turn the slope into the 32.6 percent. The code was tested on made-up files that look like the real ones and has never been run on the authors' data, so the score rises to 3 and not higher.
 
 ## 2. What the authors published
 The paper, a supplementary appendix and additional materials, posted on the authors' pages and at NBER. No code, no firm-level data, and no list of the 64 semiconductor-related firms dropped from the sample (Table E.3 names the 25 largest). Searched on 29 December 2026: GitHub repositories by title and by topic (none), DataCite (none), Zenodo (none), the pages of Jonathon Hazell and Chen Lian (the paper and its appendices; a replication package is listed only for another paper). Harvard Dataverse was down that week; openICPSR does not answer scripts. The census project's reading of 23 December 2026 had already opened the pages of all four authors and the GitHub accounts of two of them, with the same result. A chart on one author's page shows a rounded monthly series of a related measure; it has no download.
